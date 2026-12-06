@@ -1,127 +1,178 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Direct-Mapped Cache Simulator</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <div class="container">
+      <header>
+        <h1>Direct-Mapped Cache Simulator</h1>
+        <p>Computer Architecture Lab Project</p>
+        <p>Group 13 | HITEC University Taxila</p>
+      </header>
 
-        <header>
-            <h1>Direct-Mapped Cache Simulator</h1>
-            <p>Computer Architecture Lab Project</p>
-            <p>Group 13 | HITEC University Taxila</p>
-        </header>
+      <section class="student-info">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 350px;">Members</th>
+              <th>Roll no.</th>
+            </tr>
+          </thead>
 
-        <section class="student-info">
-            <p><strong>Member 1:</strong> Muhammad Sheroz</p>
-            <p><strong>Roll No:</strong> 24-CS-167</p>
-            <p><strong>Member 2:</strong> Muhammad Abdullah</p>
-            <p><strong>Roll No:</strong> 24-CS-172</p>
-        </section>
+          <tbody>
+            <tr>
+              <td>Muhammad Sheroz</td>
+              <td>24-CS-167</td>
+            </tr>
+            <tr>
+              <td>Muhammad Abdullah</td>
+              <td> 24-CS-172</td>
+            </tr>
+          </tbody>
+        </table>
+          <!-- <p><strong>Member 1:</strong> Muhammad Sheroz</p>
+          <p><strong>Roll No:</strong> 24-CS-167</p>
+          <p><strong>Member 2:</strong> Muhammad Abdullah</p>
+          <p><strong>Roll No:</strong> 24-CS-172</p> -->
+      </section>
 
-        <section class="input-section">
-            <h2>Memory Address Input</h2>
+      <section class="input-section">
+        <h2>Memory Address Input</h2>
 
-            <input
-                type="number"
-                id="address"
-                min="0"
-                max="255"
-                placeholder="Enter Memory Address (0-255)"
-            >
+        <input
+          type="number"
+          id="address"
+          min="0"
+          max="255"
+          placeholder="Enter Memory Address (0-255)"
+        />
 
-            <button type="button" onclick="calcAddress()">
-                Access Cache
-            </button>
+        <button type="button" onclick="calcAddress()">Access Cache</button>
 
-            <p id="message"></p>
-        </section>
+        <p id="message"></p>
+      </section>
 
-        <section class="result-section">
-            <h2>Access Result</h2>
+      <section class="result-section">
+        <h2>Access Result</h2>
+        <div class="result-grid">
+          <div class="result-card">
+            <h3>Address</h3>
+            <p id="result">--</p>
+          </div>
 
-            <div class="result-grid">
-                <div class="result-card">
-                    <h3>Address</h3>
-                    <p id="result">--</p>
-                </div>
+          <div class="result-card">
+            <h3>Index</h3>
+            <p id="index">--</p>
+          </div>
 
-                <div class="result-card">
-                    <h3>Index</h3>
-                    <p id="index">--</p>
-                </div>
+          <div class="result-card">
+            <h3>Tag</h3>
+            <p id="tag">--</p>
+          </div>
 
-                <div class="result-card">
-                    <h3>Tag</h3>
-                    <p id="tag">--</p>
-                </div>
-
-                <!-- <div class="result-card">
+          <!-- <div class="result-card">
                     <h3>Cache Status</h3>
                     <p id="status">--</p>
                 </div> -->
-            </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="cache-section">
-            <h2>Cache Table (8 Lines)</h2>
+      <section class="cache-section">
+        <h2>Cache Table (8 Lines)</h2>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Cache Line</th>
-                        <th>Valid Bit</th>
-                        <th>Tag</th>
-                        <th>Data</th>
-                    </tr>
-                </thead>
+        <table>
+          <thead>
+            <tr>
+              <th>Cache Line</th>
+              <th>Valid Bit</th>
+              <th>Tag</th>
+              <th>Data</th>
+            </tr>
+          </thead>
 
-                <tbody>
-                    <tr><td>0</td><td id="valid0">0</td><td id="tag0">--</td><td id="data0">Empty</td></tr>
-                    <tr><td>1</td><td id="valid1">0</td><td id="tag1">--</td><td id="data1">Empty</td></tr>
-                    <tr><td>2</td><td id="valid2">0</td><td id="tag2">--</td><td id="data2">Empty</td></tr>
-                    <tr><td>3</td><td id="valid3">0</td><td id="tag3">--</td><td id="data3">Empty</td></tr>
-                    <tr><td>4</td><td id="valid4">0</td><td id="tag4">--</td><td id="data4">Empty</td></tr>
-                    <tr><td>5</td><td id="valid5">0</td><td id="tag5">--</td><td id="data5">Empty</td></tr>
-                    <tr><td>6</td><td id="valid6">0</td><td id="tag6">--</td><td id="data6">Empty</td></tr>
-                    <tr><td>7</td><td id="valid7">0</td><td id="tag7">--</td><td id="data7">Empty</td></tr>
-                </tbody>
-            </table>
-        </section>
+          <tbody>
+            <tr>
+              <td id="id0">0</td>
+              <td id="valid0">0</td>
+              <td id="tag0">--</td>
+              <td id="data0">Empty</td>
+            </tr>
+            <tr>
+              <td id="id1">1</td>
+              <td id="valid1">0</td>
+              <td id="tag1">--</td>
+              <td id="data1">Empty</td>
+            </tr>
+            <tr>
+              <td id="id2">2</td>
+              <td id="valid2">0</td>
+              <td id="tag2">--</td>
+              <td id="data2">Empty</td>
+            </tr>
+            <tr>
+              <td id="id3">3</td>
+              <td id="valid3">0</td>
+              <td id="tag3">--</td>
+              <td id="data3">Empty</td>
+            </tr>
+            <tr>
+              <td id="id4">4</td>
+              <td id="valid4">0</td>
+              <td id="tag4">--</td>
+              <td id="data4">Empty</td>
+            </tr>
+            <tr>
+              <td id="id5">5</td>
+              <td id="valid5">0</td>
+              <td id="tag5">--</td>
+              <td id="data5">Empty</td>
+            </tr>
+            <tr>
+              <td id="id6">6</td>
+              <td id="valid6">0</td>
+              <td id="tag6">--</td>
+              <td id="data6">Empty</td>
+            </tr>
+            <tr>
+              <td id="id7">7</td>
+              <td id="valid7">0</td>
+              <td id="tag7">--</td>
+              <td id="data7">Empty</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
-        <section class="counter-section">
-            <h2>Cache Statistics</h2>
+      <section class="counter-section">
+        <h2>Cache Statistics</h2>
 
-            <div class="result-grid">
-                <div class="result-card">
-                    <h3>Total Hits</h3>
-                    <p id="hits">0</p>
-                </div>
+        <div class="result-grid">
+          <div class="result-card">
+            <h3>Total Hits</h3>
+            <p id="hits">0</p>
+          </div>
 
-                <div class="result-card">
-                    <h3>Total Misses</h3>
-                    <p id="misses">0</p>
-                </div>
+          <div class="result-card">
+            <h3>Total Misses</h3>
+            <p id="misses">0</p>
+          </div>
 
-                <div class="result-card">
-                    <h3>Hit Ratio</h3>
-                    <p id="ratio">0%</p>
-                </div>
-            </div>
-        </section>
+          <div class="result-card">
+            <h3>Hit Ratio</h3>
+            <p id="ratio">0%</p>
+          </div>
+        </div>
+      </section>
 
-        <footer>
-            <p>&copy; Group 13 2026 - All Rights Reserved.</p>
-        </footer>
-
+      <footer>
+        <p>&copy; Group 13 2026 - All Rights Reserved.</p>
+      </footer>
     </div>
 
     <script src="app.js"></script>
-
-</body>
+  </body>
 </html>
